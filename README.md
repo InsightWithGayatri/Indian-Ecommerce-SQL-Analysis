@@ -78,4 +78,5 @@ Category and product figures use `ITEM_REVENUE`. Other revenue figures use `FINA
 4. Run the files in order.
 
 ## 👩‍💻 Author
-Gayatri Choudhary
+**Gayatri Choudhary** ([@InsightWithGayatri](https://github.com/InsightWithGayatri))
+[LinkedIn](https://linkedin.com/in/gayatri-choudhary16)
