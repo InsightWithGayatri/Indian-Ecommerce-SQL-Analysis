@@ -21,39 +21,7 @@ Tables used:
 Table creation with primary and foreign keys, bulk loading, filtering, aggregation, `GROUP BY` and `HAVING`, joins, `CASE`, CTEs, `RANK` and `LAG`.
 
 ## 🗂️ ER Diagram
-
-```mermaid
-erDiagram
-    CUSTOMERS ||--o{ ORDERS : places
-    ORDERS ||--o{ ORDER_ITEMS : contains
-    PRODUCTS ||--o{ ORDER_ITEMS : "appears in"
-
-    CUSTOMERS {
-        varchar CUSTOMER_ID PK
-        varchar CUSTOMER_SEGMENT
-        varchar STATE
-    }
-    ORDERS {
-        varchar ORDER_ID PK
-        varchar CUSTOMER_ID FK
-        date ORDER_DATE
-        varchar ORDER_STATUS
-        decimal FINAL_AMOUNT
-    }
-    ORDER_ITEMS {
-        varchar ORDER_ITEM_ID PK
-        varchar ORDER_ID FK
-        varchar PRODUCT_ID FK
-        int QUANTITY
-        decimal ITEM_REVENUE
-    }
-    PRODUCTS {
-        varchar PRODUCT_ID PK
-        varchar PRODUCT_NAME
-        varchar CATEGORY
-        decimal PRICE
-    }
-```
+![ER Diagram](er_diagram.png)
 
 ## 📁 Files
 | File | Contents |
