@@ -1,85 +1,86 @@
-# 🛒 Indian E-Commerce Sales Analysis using SQL
+<div align="center">
 
-## 🎯 Objective
-To find where revenue comes from across products, locations, customers and time, using only MySQL.
+# 🛒 Indian E-Commerce Sales Analysis
 
-## 📦 Dataset
-[Indian E-Commerce Customer & Order Intelligence Dataset](https://www.kaggle.com/code/tolstoyjustin/festival-shifted-net-demand-forecasting/input) from Kaggle, covering 2023 to 2025.
+**Where does the revenue come from?** An SQL-only analysis of 100,000 orders (2023–2025)
 
-**This is synthetic data.** The findings do not describe any real company.
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL_Only-orange?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Synthetic-lightgrey?style=for-the-badge)
 
-Tables used:
+| 💰 Revenue | 📦 Delivered orders | 🧾 Avg order value | 📈 Growth in 2025 |
+|:---:|:---:|:---:|:---:|
+| **₹208.43 Cr** | **80,679** | **₹25,835** | **+68.2%** |
 
-| Table | Rows |
-|---|---|
-| CUSTOMERS | 25,000 |
-| PRODUCTS | 550 |
-| ORDERS | 100,000 |
-| ORDER_ITEMS | 254,331 |
+</div>
 
-## 🛠️ SQL skills used
-Table creation with primary and foreign keys, bulk loading, filtering, aggregation, `GROUP BY` and `HAVING`, joins, `CASE`, CTEs, `RANK` and `LAG`.
+## 🔍 Key insights
+- 💎 **25.6%** of delivered orders (₹25,000+) bring **77.4%** of revenue
+- 👑 Premium customers are **14%** of buyers but give **34%** of revenue
+- 📱 One smartwatch earns **21%** of item revenue
+- 🏆 Maharashtra leads with **₹29.10 Cr**
+- ⚠️ **17.6%** of orders were cancelled, returned or failed
+
+## 💡 Recommendations
+1. Retain Premium customers
+2. Reduce dependence on one product
+3. Prepare stock before October
+4. Find out why orders fail
+
+## 📸 Results
+
+<details>
+<summary><b>🏆 Top 5 states</b></summary>
+
+![Top 5 states](IMAGES/state_revenue.png)
+</details>
+
+<details>
+<summary><b>💰 Order value groups</b></summary>
+
+![Order value](IMAGES/order_value.png)
+</details>
+
+<details>
+<summary><b>👥 Customer segments</b></summary>
+
+![Customer segments](IMAGES/customer_segments.png)
+</details>
+
+<details>
+<summary><b>📅 Yearly and monthly trend</b></summary>
+
+| Year | Revenue | Growth |
+|---|---|---|
+| 2023 | ₹57.42 Cr | - |
+| 2024 | ₹56.31 Cr | -1.9% |
+| 2025 | ₹94.70 Cr | +68.2% |
+
+[See all 36 months](Monthly_Trends.csv)
+</details>
 
 ## 🗂️ ER Diagram
 ![ER Diagram](er_diagram.png)
 
-## 📁 Files
-| File | Contents |
-|---|---|
-| `01_CREATE_AND_LOAD.sql` | Creates the tables and loads the data |
-| `02_BASIC_QUERIES.sql` | Basic exploration |
-| `03_SUMMARY_QUERIES.sql` | Summaries by status, state, category and city |
-| `04_JOIN_QUERIES.sql` | Category, order value and customer segment analysis |
-| `05_ADVANCED_QUERIES.sql` | Top products and monthly growth |
+## 🛠️ Project details
+**Skills:** Joins · GROUP BY · HAVING · CASE · CTEs · RANK · LAG
 
-## 🔍 Key findings
-Revenue figures are for delivered orders unless stated otherwise.
+**Files:** `01` create and load → `02` basics → `03` summaries → `04` joins → `05` advanced
 
-- **Orders:** 80.7% of orders were delivered. 17.6% were cancelled, returned or failed.
-- **Sales:** 80,679 delivered orders generated ₹208.43 crore, with an average order value of ₹25,835.
-- **States:** Maharashtra leads with ₹29.10 crore. The top five states bring in about 51% of revenue.
-- **Cities:** Mumbai, Pune and Nagpur have the most orders (all order statuses).
-- **Categories:** Electronics earns about 50% of item revenue.
-- **Top product:** one smartwatch (PROD10246) earns ₹42.34 crore, about 21% of item revenue.
-- **Order value:** orders of ₹25,000 or more are 25.6% of delivered orders but 77.4% of revenue.
-- **Customers:** Premium customers are about 14% of buyers but bring in about 34% of revenue.
-- **Growth:** revenue fell 1.9% in 2024 and grew 68.2% in 2025. October to December made up 44% of 2025 revenue.
-
-Category and product figures use `ITEM_REVENUE`. Other revenue figures use `FINAL_AMOUNT`, so their totals differ.
-
-## 📅 Yearly trend
-
-| Year | Revenue | Growth |
-|---|---|---|
-| 2023 | ₹57.42 crore | - |
-| 2024 | ₹56.31 crore | -1.9% |
-| 2025 | ₹94.70 crore | +68.2% |
-
-## 📸 Query results
-
-### Top 5 states by revenue
-![Top 5 states by revenue](IMAGES/state_revenue.png)
-
-### Revenue by order value
-![Revenue by order value](IMAGES/order_value.png)
-
-### Customer segments
-![Customer segments](IMAGES/customer_segments.png)
-
-[See all 36 Months Trend](Monthly_Trends.csv)
-
-## 💡 Recommendations
-1. Focus retention offers on Premium customers.
-2. Reduce dependence on a single product by promoting other strong products.
-3. Plan stock and delivery capacity before October.
-4. Investigate why orders are cancelled, returned or failed.
+**Dataset:** [Indian E-Commerce dataset (Kaggle)](https://www.kaggle.com/code/tolstoyjustin/festival-shifted-net-demand-forecasting/input). The data is synthetic, so findings don't describe a real company.
 
 ## ▶️ How to run
-1. Download the dataset and place `customers.csv`, `products.csv`, `orders.csv` and `order_items.csv` in `C:/SQL_DATA/`.
+1. Download the dataset and place `customers.csv`, 
+`products.csv`, `orders.csv` and `order_items.csv` in `C:/
+SQL_DATA/`.
 2. In MySQL, run `CREATE DATABASE INDIAN_ECOMMERCE;`.
-3. Enable `OPT_LOCAL_INFILE=1` in the Workbench connection settings.
+3. Enable `OPT_LOCAL_INFILE=1` in the Workbench connection 
+settings.
 4. Run the files in order.
 
-## 👩‍💻 Author
-**Gayatri Choudhary** ([@InsightWithGayatri](https://github.com/InsightWithGayatri))
-[LinkedIn](https://linkedin.com/in/gayatri-choudhary16)
+---
+<div align="center">
+
+👩‍💻 **Gayatri Choudhary** · [GitHub](https://github.com/InsightWithGayatri) · [LinkedIn](https://linkedin.com/in/gayatri-choudhary16)
+
+</div>
